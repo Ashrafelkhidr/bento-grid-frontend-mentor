@@ -1,0 +1,250 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url(fonts/static/DMSans-Regular.ttf) format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url(fonts/static/DMSans-Medium.ttf) format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url(fonts/static/DMSans-MediumItalic.ttf) format("truetype");
+  font-weight: 500;
+  font-style: italic;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+:root {
+  --Purple100: hsl(254, 88%, 90%);
+  --Purple500: hsl(256, 67%, 59%);
+  --Yellow100: hsl(31, 66%, 93%);
+  --Yellow500: hsl(39, 100%, 71%);
+  --White: hsl(0, 0%, 100%);
+  --Black: hsl(0, 0%, 7%);
+}
+
+body {
+  background-color: #eee;
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.6;
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  min-height: 100vh;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 30px;
+  width: 100%;
+  min-width: 375px;
+  max-width: 2400px;
+  margin: 0 auto;
+}
+
+.bento-grid > * {
+  border-radius: 20px;
+  padding: clamp(20px, 2vw, 40px);
+}
+
+.bento-grid__hero,
+.bento-grid__platforms,
+.bento-grid__consistent-schedule,
+.bento-grid__schedule-posts,
+.bento-grid__grow-followers,
+.bento-grid__audience-growth {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2vw, 40px);
+}
+
+.bento-grid__platforms p,
+.bento-grid__consistent-schedule p,
+.bento-grid__create-content p,
+.bento-grid__ai-content h3 {
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+}
+
+.bento-grid__hero img,
+.bento-grid__consistent-schedule img,
+.bento-grid__schedule-posts img,
+.bento-grid__audience-growth img,
+.bento-grid__create-content img {
+  width: 100%;
+  height: auto;
+  max-width: 480px;
+}
+
+.bento-grid__hero {
+  background-color: var(--Purple500);
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-grid__hero h1 {
+  font-weight: 500;
+  font-style: normal;
+  color: var(--White);
+  font-size: clamp(2.2rem, 4vw, 4.5rem);
+  text-align: center;
+}
+
+.bento-grid__hero h1 span {
+  color: var(--Yellow500);
+}
+
+.bento-grid__hero p {
+  font-weight: 400;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: var(--White);
+  text-align: center;
+}
+
+.bento-grid__platforms {
+  background-color: var(--White);
+}
+
+.bento-grid__platforms img {
+  max-width: 600px;
+}
+
+.bento-grid__consistent-schedule {
+  background-color: var(--Yellow500);
+}
+
+.bento-grid__schedule-posts {
+  background-color: var(--Purple100);
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-grid__schedule-posts h3 {
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.bento-grid__schedule-posts p {
+  font-weight: 400;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  text-align: center;
+}
+
+.bento-grid__grow-followers {
+  background-color: var(--Purple500);
+  align-items: center;
+}
+
+.bento-grid__grow-followers p {
+  font-weight: 500;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--White);
+  text-align: center;
+}
+
+.bento-grid__grow-followers img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  object-fit: contain;
+}
+
+.bento-grid__audience-growth {
+  background-color: var(--White);
+}
+
+.bento-grid__audience-growth span {
+  font-weight: 500;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+}
+
+.bento-grid__audience-growth p {
+  font-weight: 500;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+.bento-grid__create-content {
+  background-color: var(--Yellow100);
+}
+
+.bento-grid__create-content span {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--Purple500);
+}
+
+.bento-grid__ai-content {
+  background-color: var(--Yellow500);
+}
+
+.bento-grid__ai-content img {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+}
+
+@media (min-width: 1200px) {
+  .bento-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    justify-content: center;
+  }
+
+  .bento-grid__hero {
+    grid-column: 2 / 4;
+    grid-row: 1 / 4;
+  }
+
+  .bento-grid__platforms {
+    grid-column: 2 / 3;
+    grid-row: 4 / 6;
+  }
+
+  .bento-grid__consistent-schedule {
+    grid-column: 3 / 4;
+    grid-row: 4 / 6;
+  }
+
+  .bento-grid__schedule-posts {
+    grid-column: 4 / 5;
+    grid-row: 1 / 6;
+  }
+
+  .bento-grid__grow-followers {
+    grid-column: 3 / 5;
+    grid-row: 6 / 8;
+    flex-direction: row;
+    justify-content: start;
+  }
+
+  .bento-grid__audience-growth {
+    grid-column: 2 / 3;
+    grid-row: 6 / 8;
+  }
+
+  .bento-grid__create-content {
+    grid-column: 1 / 2;
+    grid-row: 1 / 5;
+  }
+
+  .bento-grid__ai-content {
+    grid-column: 1 / 2;
+    grid-row: 5 / 8;
+  }
+}
+
+.attribution {
+  display: none;
+}
